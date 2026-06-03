@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Detail | webcyber.in</title>
+  <meta name="description" content="Cyber news detail page on webcyber.in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="service-page">
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">webcyber.in</a>
+      <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main navigation">
+        <a href="index.html#news" aria-current="page">Cyber News</a>
+        <a href="blog.html">Blog</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#apply">Apply Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="service-hero">
+    <div class="container">
+      <article class="service-panel news-detail-panel">
+        <h1 id="newsTitle">Loading...</h1>
+        <p id="newsMeta" class="news-meta-row"></p>
+        <section>
+          <h3>Full Article</h3>
+          <div id="newsBody" class="news-body">
+            <p>Fetching full article content...</p>
+          </div>
+        </section>
+        <section>
+          <h3>Top Discussion Highlights</h3>
+          <div id="newsComments" class="news-comments">
+            <p class="muted-text">Comments are loading...</p>
+          </div>
+        </section>
+        <div class="service-actions">
+          <a class="btn" href="index.html#news">Back to Cyber News</a>
+          <a id="sourceLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Open Original Source</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="mobile-nav.js" defer></script>
+  <script src="news-detail.js" defer></script>
+</body>
+</html>

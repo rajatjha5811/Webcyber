@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Blog Publisher | webcyber.in</title>
+  <meta name="description" content="Admin panel to publish and manage blog articles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="service-page blog-page">
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">webcyber.in</a>
+      <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="admin-blog.html" aria-current="page">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="blog-main section">
+    <div class="container">
+      <section id="adminLogin" class="blog-compose admin-login" aria-labelledby="adminLoginTitle">
+        <h1 id="adminLoginTitle">Admin Login</h1>
+        <p class="section-sub">Only admin can create and publish articles.</p>
+        <form id="adminLoginForm" class="blog-form" novalidate>
+          <label>
+            Admin Password
+            <input id="adminPassword" type="password" placeholder="Enter admin password" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Login</button>
+          <p id="adminLoginStatus" class="news-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="adminPanel" class="admin-panel confluence-panel" hidden>
+        <div class="confluence-topbar">
+          <p class="confluence-breadcrumb">Spaces / WebCyber / Blog</p>
+          <h1 class="confluence-page-title">Publish Blog Article</h1>
+          <div class="admin-actions">
+            <a class="btn" href="blog.html">View Blog</a>
+            <button id="adminLogoutBtn" class="btn" type="button">Logout</button>
+          </div>
+        </div>
+
+        <form id="adminPostForm" class="blog-form confluence-form" novalidate>
+          <label>
+            Page Title
+            <input id="adminTitle" class="confluence-title-input" type="text" maxlength="150" placeholder="Untitled Page" required />
+          </label>
+          <div class="confluence-meta-grid">
+            <label>
+              Author
+              <input id="adminAuthor" type="text" maxlength="80" value="WebCyber Admin" required />
+            </label>
+            <label>
+              Overview
+              <textarea id="adminSummary" rows="3" maxlength="260" required></textarea>
+            </label>
+            <label>
+              Cover Image URL (optional)
+              <input id="adminImageUrl" type="url" placeholder="https://..." />
+            </label>
+            <label>
+              Or Upload Cover Image (optional)
+              <input id="adminImageFile" type="file" accept="image/*" />
+            </label>
+          </div>
+          <label>
+            Article Content
+            <span class="editor-label">Editor Canvas</span>
+            <div class="editor-wrap">
+              <div class="editor-toolbar" role="toolbar" aria-label="Article editor toolbar">
+                <select id="editorHeading" class="editor-select" aria-label="Heading level">
+                  <option value="p">Paragraph</option>
+                  <option value="h1">H1 Heading</option>
+                  <option value="h2">H2 Heading</option>
+                  <option value="h3">H3 Heading</option>
+                </select>
+                <button type="button" class="btn editor-btn" data-cmd="bold"><b>B</b></button>
+                <button type="button" class="btn editor-btn" data-cmd="italic"><i>I</i></button>
+                <button type="button" class="btn editor-btn" data-cmd="underline"><u>U</u></button>
+                <button type="button" class="btn editor-btn" data-cmd="insertUnorderedList">• List</button>
+                <label class="editor-color-label">
+                  Text
+                  <input id="editorColor" type="color" value="#0f2340" />
+                </label>
+                <label class="editor-color-label">
+                  Highlight
+                  <input id="editorHighlight" type="color" value="#fff59d" />
+                </label>
+                <button type="button" id="editorImageBtn" class="btn editor-btn">Add Photo</button>
+                <input id="editorInlineImage" type="file" accept="image/*" hidden />
+              </div>
+              <div
+                id="adminEditor"
+                class="admin-editor"
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="Article editor"
+                data-placeholder="Click here and start writing your article..."
+              ><p><strong>Start writing here...</strong></p><p>Type your article content in this editor box.</p></div>
+            </div>
+          </label>
+          <label>
+            Attachment Label (optional)
+            <input id="adminAttachmentLabel" type="text" maxlength="80" placeholder="Download Rule File" />
+          </label>
+          <label>
+            Attachment URL (optional)
+            <input id="adminAttachmentUrl" type="url" placeholder="https://..." />
+          </label>
+
+          <div class="admin-actions">
+            <button id="adminSubmitBtn" class="btn btn-primary" type="submit">Publish Article</button>
+            <button id="adminResetBtn" class="btn" type="button">Reset</button>
+          </div>
+          <p id="adminPostStatus" class="news-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="admin-list" aria-labelledby="managePostsTitle">
+          <h2 id="managePostsTitle">Manage Posts</h2>
+          <div id="adminPosts" class="blog-posts"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="mobile-nav.js" defer></script>
+  <script src="admin-blog.js" defer></script>
+</body>
+</html>
